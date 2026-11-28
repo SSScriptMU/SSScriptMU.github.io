@@ -1,11 +1,11 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
-    <title>ACLUSCRIPT | SSScriptMU</title>
+    <title>SSScriptMU | ACLUSCRIPT • AI & Scripting</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://bootstrapcdn.com" crossorigin="anonymous">
     <link rel="stylesheet" href="assets/style.css">
 </head>
 
@@ -13,63 +13,183 @@
     <canvas id="neural-canvas"></canvas>
     <div class="ambient-glow"></div>
 
-    <div class="main-wrapper text-center">
-        <!-- Avatar con anillo orbital y tilt 3D -->
+    <div class="main-wrapper">
+        <!-- Avatar Orbital 3D -->
         <div class="avatar-container" id="avatar-tilt">
             <div class="orbital-ring"></div>
             <div class="linktree"></div>
         </div>
 
-        <h1 class="brand-title">ACLUSCRIPT</h1>
+        <h1 class="brand-title">⚡ SSScriptMU ⚡</h1>
 
         <div class="status-badge">
             <span class="status-dot"></span>
-            <span>CORE ENGINE ONLINE • LUA & AI</span>
+            <span>ACLUSCRIPT ENGINE • ONLINE</span>
         </div>
 
-        <p class="subtitle-scramble" id="scramble-text">AI & Automation Developer • Scripting Specialist</p>
+        <p class="subtitle-scramble" id="scramble-text">AI & Automation Developer • Scripting Specialist • Creative Coder</p>
 
-        <!-- Botones interactivos -->
+        <!-- Ecuación Maestra de Arquitectura -->
+        <div class="formula-card">
+            <div class="formula-title">Arquitectura SSScriptMU</div>
+            <div class="formula-grid">
+                <div class="f-box">🎨 Diseño Gráfico<span>Visión</span></div>
+                <div class="f-op">+</div>
+                <div class="f-box">⚙️ Lua → C++ → C#<span>Arquitectura</span></div>
+                <div class="f-op">+</div>
+                <div class="f-box">🤖 Python × Agentes IA<span>Automatización</span></div>
+            </div>
+        </div>
+
+        <!-- Bio Destacada -->
+        <div class="bio-quote">
+            <strong>¡Hola! Soy SSScriptMU 👋</strong> — Desarrollador con raíces en el diseño gráfico y el ecosistema <strong>MuOnline</strong>. Combino criterio visual con programación e <strong>Inteligencia Artificial</strong> para construir automatizaciones, agentes y sistemas de scripting de alto impacto.
+        </div>
+
+        <!-- SECCIÓN 01: EVOLUCIÓN INTERACTIVA POR NODOS -->
+        <div class="section-header">01. EVOLUCIÓN INTERACTIVA</div>
+        <p style="text-align: left; font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-bottom: 10px;">
+            Toca cada nodo secuencialmente para desbloquear el siguiente nivel de trayectoria:
+        </p>
+
+        <div class="nodes-container">
+            <div class="node-card unlocked active" id="node-1" onclick="unlockNode(1)">
+                <div class="node-header">
+                    <span>🟢 NODO 1: El Origen Creativo — Diseño Gráfico & MuOnline</span>
+                    <span class="node-status" id="status-1">ACTIVO</span>
+                </div>
+                <div class="node-body">
+                    Todo comenzó en el universo de <strong>MuOnline</strong>, dando mis primeros pasos como diseñador gráfico freelancer. Crear identidades visuales despertó en mí la curiosidad por entender cómo funcionaba el juego por dentro.
+                </div>
+            </div>
+
+            <div class="node-card locked" id="node-2" onclick="unlockNode(2)">
+                <div class="node-header">
+                    <span>🔵 NODO 2: El Salto al Código — Lua & ACLUSCRIPT</span>
+                    <span class="node-status" id="status-2">🔒 BLOQUEADO</span>
+                </div>
+                <div class="node-body">
+                    Esa curiosidad me llevó a escribir mis primeras líneas en <strong>Lua</strong>, dominando la lógica de eventos y servidores hasta crear <strong>ACLUSCRIPT</strong>, un sistema modular para potenciar servidores de MuOnline.
+                </div>
+            </div>
+
+            <div class="node-card locked" id="node-3" onclick="unlockNode(3)">
+                <div class="node-header">
+                    <span>🟣 NODO 3: Escalando Arquitectura — C++ y C#</span>
+                    <span class="node-status" id="status-3">🔒 BLOQUEADO</span>
+                </div>
+                <div class="node-body">
+                    Buscando mayor control, rendimiento y estructura, escalé hacia lenguajes compilados: explorando el bajo nivel con <strong>C++</strong> y la programación orientada a objetos con <strong>C#</strong>.
+                </div>
+            </div>
+
+            <div class="node-card locked" id="node-4" onclick="unlockNode(4)">
+                <div class="node-header">
+                    <span>🟠 NODO 4: La Revolución — Inteligencia Artificial & Agentes</span>
+                    <span class="node-status" id="status-4">🔒 BLOQUEADO</span>
+                </div>
+                <div class="node-body">
+                    Me sumergí en el ecosistema de la <strong>IA</strong>: diseñando agentes autónomos, construyendo automatizaciones inteligentes y dominando el <em>Prompt Engineering</em> como copiloto diario.
+                </div>
+            </div>
+
+            <div class="node-card locked" id="node-5" onclick="unlockNode(5)">
+                <div class="node-header">
+                    <span>🟡 NODO 5 (ACTUAL): Ingeniería Moderna — Python & Copilot</span>
+                    <span class="node-status" id="status-5">🔒 BLOQUEADO</span>
+                </div>
+                <div class="node-body">
+                    <strong>Foco Actual:</strong> Python, Agentes IA, GitHub Copilot y Git/GitHub. Conectando creatividad, código y agentes de IA para construir soluciones escalables.
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 02: ARSENAL TECNOLÓGICO -->
+        <div class="section-header">02. ARSENAL TECNOLÓGICO</div>
+        <div class="skills-pills">
+            <span class="skill-pill">🐍 Python</span>
+            <span class="skill-pill">🌙 Lua</span>
+            <span class="skill-pill">⚙️ C++</span>
+            <span class="skill-pill">🔷 C#</span>
+            <span class="skill-pill">🤖 Agentes IA</span>
+            <span class="skill-pill">⚡ Automatizaciones</span>
+            <span class="skill-pill">🧠 Prompt Engineering</span>
+            <span class="skill-pill">🚀 GitHub Copilot</span>
+            <span class="skill-pill">🔧 Git & GitHub</span>
+            <span class="skill-pill">🎨 Diseño Gráfico</span>
+        </div>
+
+        <div class="matrix-grid">
+            <div class="matrix-item">
+                <h4>🐍 Desarrollo Principal</h4>
+                <p>Python para automatización, scripts inteligentes y backend.</p>
+            </div>
+            <div class="matrix-item">
+                <h4>🎮 Scripting & Sistemas</h4>
+                <p>Lua, C++ y C# para ACLUSCRIPT y servidores MuOnline.</p>
+            </div>
+            <div class="matrix-item">
+                <h4>🤖 Inteligencia Artificial</h4>
+                <p>Agentes IA, Prompt Engineering y desarrollo asistido.</p>
+            </div>
+            <div class="matrix-item">
+                <h4>🎨 Base Creativa</h4>
+                <p>Criterio estético, UI/UX y atención al detalle visual.</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 03: CONEXIONES & PROYECTO ACLUSCRIPT -->
+        <div class="section-header">03. PROYECTO ACLUSCRIPT & REDES</div>
         <div class="links-stack">
-            <a href="https://github.com" target="_blank" class="cyber-btn featured">
+            <a href="https://github.com/SSScriptMU" target="_blank" class="cyber-btn featured">
                 <span>⚡ Perfil Oficial de GitHub</span>
                 <span class="btn-tag">@SSScriptMU</span>
             </a>
 
-            <a href="https://github.com?tab=repositories" target="_blank" class="cyber-btn">
-                <span>📂 Repositorios & Código Fuente</span>
-                <span class="btn-tag">EXPLORAR</span>
-            </a>
-
             <button type="button" class="cyber-btn" onclick="toggleTerminal()">
-                <span>💻 Demo en Vivo: Módulo Lua ACLUSCRIPT</span>
-                <span class="btn-tag">EJECUTAR</span>
+                <span>💻 Ver Arquitectura Modular en Lua (ACLUSCRIPT)</span>
+                <span class="btn-tag">CÓDIGO LUA</span>
             </button>
 
-            <!-- Terminal interactiva oculta hasta hacer clic -->
             <div class="lua-terminal" id="lua-box">
-                <div style="color: #ffe082; margin-bottom: 8px; font-weight: bold;">-- ACLUSCRIPT Event Engine (Lua)</div>
-                <pre style="color: #a5f3fc; margin: 0; white-space: pre-wrap;">local AcluEvent = { name = "CustomBossInvasion", active = true }
+                <div class="terminal-top">
+                    <span style="color: #ffe082; font-weight: 600;">AcluEvent.lua — Módulo Conceptual</span>
+                    <button type="button" class="copy-btn" onclick="copyLuaCode(this)">Copiar código</button>
+                </div>
+                <pre id="lua-code" style="color: #a5f3fc; margin: 0; white-space: pre-wrap;">-- Ejemplo conceptual de módulo de eventos en ACLUSCRIPT
+local AcluEvent = {
+    name = "CustomBossInvasion",
+    active = true
+}
 
 function AcluEvent:onTrigger(playerIndex)
     if not self.active then return end
-    SendMessage(playerIndex, "[ACLUSCRIPT] ¡Nuevo poder desbloqueado!")
-end</pre>
+    SendMessage(playerIndex, "[ACLUSCRIPT] ¡Evento dinámico iniciado!")
+    -- Lógica modular extensible
+end
+
+return AcluEvent</pre>
             </div>
 
-            <a href="https://github.com" target="_blank" class="cyber-btn">
-                <span>🔗 Conecta en LinkedIn</span>
-                <span class="btn-tag">NETWORK</span>
+            <a href="https://github.com/SSScriptMU?tab=repositories" target="_blank" class="cyber-btn">
+                <span>📂 Explorar Repositorios</span>
+                <span class="btn-tag">4 REPOS</span>
             </a>
 
-            <a href="https://github.com" target="_blank" class="cyber-btn">
+            <a href="https://github.com/SSScriptMU" target="_blank" class="cyber-btn">
+                <span>🔗 Conecta en LinkedIn</span>
+                <span class="btn-tag">COLABORAR</span>
+            </a>
+
+            <a href="https://github.com/SSScriptMU" target="_blank" class="cyber-btn">
                 <span>▶ Canal de YouTube</span>
-                <span class="btn-tag">VIDEOS</span>
+                <span class="btn-tag">SHOWCASE</span>
             </a>
         </div>
 
         <footer class="footer-brand">
-            <a href="https://github.com" target="_blank">Creado por <strong>ACLUSCRIPT</strong></a>
+            <p style="margin-bottom: 6px;"><em>Abierto a proyectos de automatización con IA, scripting avanzado y desarrollo en Python.</em></p>
+            <a href="https://github.com/SSScriptMU" target="_blank">Creado por <strong>ACLUSCRIPT</strong></a>
         </footer>
     </div>
 
@@ -78,7 +198,7 @@ end</pre>
         const canvas = document.getElementById('neural-canvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
-        let mouse = { x: null, y: null, radius: 130 };
+        let mouse = { x: null, y: null, radius: 135 };
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
@@ -94,105 +214,114 @@ end</pre>
 
         class Particle {
             constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 0.8;
-                this.vx = (Math.random() - 0.5) * 0.7;
-                this.vy = (Math.random() - 0.5) * 0.7;
-            }
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-            }
-            draw() {
-                ctx.fillStyle = 'rgba(212, 175, 55, 0.75)';
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            const count = Math.min(75, Math.floor((canvas.width * canvas.height) / 14000));
-            for (let i = 0; i < count; i++) particles.push(new Particle());
-        }
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-
-                // Conectar con el cursor
-                if (mouse.x !== null) {
-                    const dx = particles[i].x - mouse.x;
-                    const dy = particles[i].y - mouse.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < mouse.radius) {
-                        ctx.strokeStyle = `rgba(255, 224, 130, ${1 - dist / mouse.radius})`;
-                        ctx.lineWidth = 0.9;
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(mouse.x, mouse.y);
-                        ctx.stroke();
-                    }
-                }
-
-                // Conectar partículas cercanas entre sí
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 110) {
-                        ctx.strokeStyle = `rgba(212, 175, 55, ${0.22 * (1 - dist / 110)})`;
-                        ctx.lineWidth = 0.6;
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(animateParticles);
-        }
-        initParticles();
-        animateParticles();
-
-        // 2. Efecto 3D Tilt en el avatar
-        const avatarBox = document.getElementById('avatar-tilt');
-        const avatarImg = avatarBox.querySelector('.linktree');
-        avatarBox.addEventListener('mousemove', (e) => {
-            const rect = avatarBox.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width - 0.5;
-            const y = (e.clientY - rect.top) / rect.height - 0.5;
-            avatarImg.style.transform = `rotateY(${x * 28}deg) rotateX(${-y * 28}deg) scale(1.06)`;
-        });
-        avatarBox.addEventListener('mouseleave', () => {
-            avatarImg.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
-        });
-
-        // 3. Efecto Scramble (decodificación) en el subtítulo
-        const subtitle = document.getElementById('scramble-text');
-        const targetText = subtitle.innerText;
-        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
-        let iteration = 0;
-        const scrambleInterval = setInterval(() => {
-            subtitle.innerText = targetText.split('').map((letter, idx) => {
-                if (idx < iteration || letter === ' ') return targetText[idx];
-                return chars[Math.floor(Math.random() * chars.length)];
-            }).join('');
-            if (iteration >= targetText.length) clearInterval(scrambleInterval);
-            iteration += 1 / 2;
-        }, 25);
-
-        // 4. Mostrar/Ocultar terminal de código Lua
-        function toggleTerminal() {
-            document.getElementById('lua-box').classList.toggle('open');
-        }
-    </script>
-</body>
-
-</html>
+this.x = Math.random() * canvas.width;
+this.y = Math.random() * canvas.height;
+this.size = Math.random() * 2 + 0.8;
+this.vx = (Math.random() - 0.5) * 0.65;
+this.vy = (Math.random() - 0.5) * 0.65;
+}
+update() {
+this.x += this.vx;
+this.y += this.vy;
+if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+}
+draw() {
+ctx.fillStyle = 'rgba(212, 175, 55, 0.72)';
+ctx.beginPath();
+ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+ctx.fill();
+}
+}
+function initParticles() {
+particles = [];
+const count = Math.min(70, Math.floor((canvas.width * canvas.height) / 15000));
+for (let i = 0; i < count; i++) particles.push(new Particle());
+}
+function animateParticles() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+for (let i = 0; i < particles.length; i++) {
+particles[i].update();
+particles[i].draw();
+if (mouse.x !== null) {
+const dx = particles[i].x - mouse.x;
+const dy = particles[i].y - mouse.y;
+const dist = Math.sqrt(dx * dx + dy * dy);
+if (dist < mouse.radius) {
+ctx.strokeStyle = rgba(255, 224, 130, ${1 - dist / mouse.radius});
+ctx.lineWidth = 0.85;
+ctx.beginPath();
+ctx.moveTo(particles[i].x, particles[i].y);
+ctx.lineTo(mouse.x, mouse.y);
+ctx.stroke();
+}
+}
+for (let j = i + 1; j < particles.length; j++) {
+const dx = particles[i].x - particles[j].x;
+const dy = particles[i].y - particles[j].y;
+const dist = Math.sqrt(dx * dx + dy * dy);
+if (dist < 110) {
+ctx.strokeStyle = rgba(212, 175, 55, ${0.2 * (1 - dist / 110)});
+ctx.lineWidth = 0.6;
+ctx.beginPath();
+ctx.moveTo(particles[i].x, particles[i].y);
+ctx.lineTo(particles[j].x, particles[j].y);
+ctx.stroke();
+}
+}
+}
+requestAnimationFrame(animateParticles);
+}
+initParticles();
+animateParticles();
+// 2. Efecto 3D Tilt en el avatar
+const avatarBox = document.getElementById('avatar-tilt');
+const avatarImg = avatarBox.querySelector('.linktree');
+avatarBox.addEventListener('mousemove', (e) => {
+const rect = avatarBox.getBoundingClientRect();
+const x = (e.clientX - rect.left) / rect.width - 0.5;
+const y = (e.clientY - rect.top) / rect.height - 0.5;
+avatarImg.style.transform = rotateY(${x * 28}deg) rotateX(${-y * 28}deg) scale(1.06);
+});
+avatarBox.addEventListener('mouseleave', () => {
+avatarImg.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+});
+// 3. Efecto Scramble en subtítulo
+const subtitle = document.getElementById('scramble-text');
+const targetText = subtitle.innerText;
+const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
+let iteration = 0;
+const scrambleInterval = setInterval(() => {
+subtitle.innerText = targetText.split('').map((letter, idx) => {
+if (idx < iteration || letter === ' ') return targetText[idx];
+return chars[Math.floor(Math.random() * chars.length)];
+}).join('');
+if (iteration >= targetText.length) clearInterval(scrambleInterval);
+iteration += 1 / 2;
+}, 22);
+// 4. Sistema de desbloqueo secuencial de Nodos
+let maxUnlocked = 1;
+function unlockNode(num) {
+if (num > maxUnlocked) return;
+const current = document.getElementById(node-${num});
+current.classList.toggle('active');
+if (num === maxUnlocked && maxUnlocked < 5) {
+maxUnlocked++;
+const nextNode = document.getElementById(node-${maxUnlocked});
+const nextStatus = document.getElementById(status-${maxUnlocked});
+nextNode.classList.remove('locked');
+nextNode.classList.add('unlocked');
+nextStatus.innerText = 'DESBLOQUEADO';
+}
+}
+// 5. Terminal Lua + Copiar código
+function toggleTerminal() {
+document.getElementById('lua-box').classList.toggle('open');
+}
+function copyLuaCode(btn) {
+const code = document.getElementById('lua-code').innerText;
+navigator.clipboard.writeText(code);
+btn.innerText = '¡Copiado!';
+setTimeout(() => { btn.innerText = 'Copiar código'; }, 2000);
+}
+<FollowUp>
