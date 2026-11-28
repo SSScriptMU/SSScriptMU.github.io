@@ -5,51 +5,194 @@
     <meta charset="UTF-8">
     <title>ACLUSCRIPT | SSScriptMU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://bootstrapcdn.com" crossorigin="anonymous">
     <link rel="stylesheet" href="assets/style.css">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
 </head>
 
 <body>
-    <div class="container">
-        <div class="col-xs-12">
-            <div class="text-center" style="padding-top: 40px; padding-bottom: 30px;">
-                <div class="backdrop linktree" style="margin: 0 auto;"></div>
-                <h2 style="color: #ffffff; padding-top: 20px; font-weight: 700; letter-spacing: 1px;">ACLUSCRIPT</h2>
-                <p style="color: rgba(255, 255, 255, 0.85); font-size: 1.05rem;">AI & Automation Developer • Lua Scripting</p>
-            </div>
+    <canvas id="neural-canvas"></canvas>
+    <div class="ambient-glow"></div>
+
+    <div class="main-wrapper text-center">
+        <!-- Avatar con anillo orbital y tilt 3D -->
+        <div class="avatar-container" id="avatar-tilt">
+            <div class="orbital-ring"></div>
+            <div class="linktree"></div>
         </div>
+
+        <h1 class="brand-title">ACLUSCRIPT</h1>
+
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            <span>CORE ENGINE ONLINE • LUA & AI</span>
+        </div>
+
+        <p class="subtitle-scramble" id="scramble-text">AI & Automation Developer • Scripting Specialist</p>
+
+        <!-- Botones interactivos -->
+        <div class="links-stack">
+            <a href="https://github.com" target="_blank" class="cyber-btn featured">
+                <span>⚡ Perfil Oficial de GitHub</span>
+                <span class="btn-tag">@SSScriptMU</span>
+            </a>
+
+            <a href="https://github.com?tab=repositories" target="_blank" class="cyber-btn">
+                <span>📂 Repositorios & Código Fuente</span>
+                <span class="btn-tag">EXPLORAR</span>
+            </a>
+
+            <button type="button" class="cyber-btn" onclick="toggleTerminal()">
+                <span>💻 Demo en Vivo: Módulo Lua ACLUSCRIPT</span>
+                <span class="btn-tag">EJECUTAR</span>
+            </button>
+
+            <!-- Terminal interactiva oculta hasta hacer clic -->
+            <div class="lua-terminal" id="lua-box">
+                <div style="color: #ffe082; margin-bottom: 8px; font-weight: bold;">-- ACLUSCRIPT Event Engine (Lua)</div>
+                <pre style="color: #a5f3fc; margin: 0; white-space: pre-wrap;">local AcluEvent = { name = "CustomBossInvasion", active = true }
+
+function AcluEvent:onTrigger(playerIndex)
+    if not self.active then return end
+    SendMessage(playerIndex, "[ACLUSCRIPT] ¡Nuevo poder desbloqueado!")
+end</pre>
+            </div>
+
+            <a href="https://github.com" target="_blank" class="cyber-btn">
+                <span>🔗 Conecta en LinkedIn</span>
+                <span class="btn-tag">NETWORK</span>
+            </a>
+
+            <a href="https://github.com" target="_blank" class="cyber-btn">
+                <span>▶ Canal de YouTube</span>
+                <span class="btn-tag">VIDEOS</span>
+            </a>
+        </div>
+
+        <footer class="footer-brand">
+            <a href="https://github.com" target="_blank">Creado por <strong>ACLUSCRIPT</strong></a>
+        </footer>
     </div>
 
-    <div class="container">
-        <div class="col-xs-12">
-            <div class="text-center">
-                <div style="padding-bottom: 22px;">
-                    <button onclick="window.open('https://github.com/SSScriptMU', '_blank')" type="button" class="btn btn-outline-light shake" style="width: 80%; max-width: 500px; padding-top: 12px; padding-bottom: 12px; font-weight: 800; border-radius: 30px;">Mi perfil de GitHub</button>
-                </div>
-                <div style="padding-bottom: 22px;">
-                    <button onclick="window.open('https://github.com', '_blank')" type="button" class="btn btn-outline-light" style="width: 80%; max-width: 500px; padding-top: 12px; padding-bottom: 12px; font-weight: 600; border-radius: 30px;">Mis Repositorios</button>
-                </div>
-                <div style="padding-bottom: 22px;">
-                    <button onclick="window.open('https://github.com/SSScriptMU', '_blank')" type="button" class="btn btn-outline-light" style="width: 80%; max-width: 500px; padding-top: 12px; padding-bottom: 12px; font-weight: 600; border-radius: 30px;">Proyecto ACLUSCRIPT</button>
-                </div>
-                <div style="padding-bottom: 22px;">
-                    <button onclick="window.open('https://github.com/SSScriptMU', '_blank')" type="button" class="btn btn-outline-light" style="width: 80%; max-width: 500px; padding-top: 12px; padding-bottom: 12px; font-weight: 600; border-radius: 30px;">Conecta en LinkedIn</button>
-                </div>
-                <div style="padding-bottom: 30px;">
-                    <button onclick="window.open('https://github.com/SSScriptMU', '_blank')" type="button" class="btn btn-outline-light" style="width: 80%; max-width: 500px; padding-top: 12px; padding-bottom: 12px; font-weight: 600; border-radius: 30px;">Canal de YouTube</button>
-                </div>
-            </div>
-        </div>
-    </div>
+    <script>
+        // 1. Red neuronal interactiva de partículas doradas
+        const canvas = document.getElementById('neural-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 130 };
 
-    <footer class="text-center" style="padding-top: 10px; padding-bottom: 30px;">
-        <a href="https://github.com/SSScriptMU" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem; font-weight: 500;" target="_blank">Creado por ACLUSCRIPT</a>
-    </footer>
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
 
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
-    <!-- Original template by Brandon Nilsson -->
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.8;
+                this.vx = (Math.random() - 0.5) * 0.7;
+                this.vy = (Math.random() - 0.5) * 0.7;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(212, 175, 55, 0.75)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(75, Math.floor((canvas.width * canvas.height) / 14000));
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                // Conectar con el cursor
+                if (mouse.x !== null) {
+                    const dx = particles[i].x - mouse.x;
+                    const dy = particles[i].y - mouse.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < mouse.radius) {
+                        ctx.strokeStyle = `rgba(255, 224, 130, ${1 - dist / mouse.radius})`;
+                        ctx.lineWidth = 0.9;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+
+                // Conectar partículas cercanas entre sí
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 110) {
+                        ctx.strokeStyle = `rgba(212, 175, 55, ${0.22 * (1 - dist / 110)})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        initParticles();
+        animateParticles();
+
+        // 2. Efecto 3D Tilt en el avatar
+        const avatarBox = document.getElementById('avatar-tilt');
+        const avatarImg = avatarBox.querySelector('.linktree');
+        avatarBox.addEventListener('mousemove', (e) => {
+            const rect = avatarBox.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            avatarImg.style.transform = `rotateY(${x * 28}deg) rotateX(${-y * 28}deg) scale(1.06)`;
+        });
+        avatarBox.addEventListener('mouseleave', () => {
+            avatarImg.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+        });
+
+        // 3. Efecto Scramble (decodificación) en el subtítulo
+        const subtitle = document.getElementById('scramble-text');
+        const targetText = subtitle.innerText;
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
+        let iteration = 0;
+        const scrambleInterval = setInterval(() => {
+            subtitle.innerText = targetText.split('').map((letter, idx) => {
+                if (idx < iteration || letter === ' ') return targetText[idx];
+                return chars[Math.floor(Math.random() * chars.length)];
+            }).join('');
+            if (iteration >= targetText.length) clearInterval(scrambleInterval);
+            iteration += 1 / 2;
+        }, 25);
+
+        // 4. Mostrar/Ocultar terminal de código Lua
+        function toggleTerminal() {
+            document.getElementById('lua-box').classList.toggle('open');
+        }
+    </script>
 </body>
 
 </html>
