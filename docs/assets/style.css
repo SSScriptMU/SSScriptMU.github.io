@@ -59,6 +59,7 @@ body {
     max-width: 540px;
     margin: 0 auto;
     padding: 45px 20px 30px;
+    text-align: center;
 }
 
 /* Avatar con anillo orbital giratorio */
