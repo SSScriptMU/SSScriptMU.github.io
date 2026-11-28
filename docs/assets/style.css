@@ -90,6 +90,9 @@ body {
     width: 130px;
     height: 130px;
     border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background-color: #0a0a0a;
     background-image: url("https://avatars.githubusercontent.com/u/203898314?s=400&u=89585e8c887182f647d1751cbea4c7337c2f2d62&v=4");
     background-size: cover;
     background-position: center;
@@ -232,69 +235,134 @@ body {
     background: linear-gradient(90deg, rgba(212, 175, 55, 0.5), transparent);
 }
 
-/* Evolución Interactiva por Nodos */
+/* Evolución Interactiva Reactiva al Cursor (OFF por defecto -> ON en hover) */
 .nodes-container {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     text-align: left;
 }
 
 .node-card {
-    background: var(--card-bg);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(14, 15, 20, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 14px;
-    padding: 14px 16px;
-    transition: all 0.3s ease;
+    padding: 15px 18px;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     cursor: pointer;
     backdrop-filter: blur(10px);
+    opacity: 0.55;
+    filter: grayscale(0.65);
+    position: relative;
+    overflow: hidden;
 }
 
-.node-card.locked {
-    opacity: 0.45;
-    cursor: not-allowed;
-    filter: grayscale(0.7);
+/* Barra lateral de energía apagada */
+.node-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: rgba(255, 255, 255, 0.14);
+    transition: all 0.35s ease;
 }
 
-.node-card.unlocked {
-    border-color: var(--border-gold);
-}
-
-.node-card.unlocked:hover {
+/* Estado ENCENDIDO al pasar el cursor (hover) o tocar (active) */
+.node-card:hover,
+.node-card.active {
+    opacity: 1;
+    filter: grayscale(0);
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(16, 17, 23, 0.92));
     border-color: var(--gold-bright);
-    transform: translateX(4px);
+    box-shadow: 0 8px 28px rgba(212, 175, 55, 0.25);
+    transform: translateX(6px);
+}
+
+.node-card:hover::before,
+.node-card.active::before {
+    background: var(--gold-bright);
+    box-shadow: 0 0 12px var(--gold-bright);
 }
 
 .node-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     font-weight: 700;
     font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.72);
+    transition: color 0.3s ease;
 }
 
+.node-card:hover .node-header,
+.node-card.active .node-header {
+    color: #ffffff;
+}
+
+/* Botón de luz LED en cada nodo */
 .node-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: rgba(212, 175, 55, 0.15);
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.node-led {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #3a3d46;
+    box-shadow: none;
+    transition: all 0.3s ease;
+}
+
+/* LED y etiqueta encendidos al pasar el cursor */
+.node-card:hover .node-status,
+.node-card.active .node-status {
+    background: rgba(212, 175, 55, 0.2);
     color: var(--gold-bright);
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
 }
 
+.node-card:hover .node-led,
+.node-card.active .node-led {
+    background-color: #00e676;
+    box-shadow: 0 0 8px #00e676, 0 0 14px #00e676;
+}
+
+/* Despliegue suave del contenido */
 .node-body {
-    display: none;
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 1px solid transparent;
     font-size: 0.87rem;
-    color: rgba(255, 255, 255, 0.82);
-    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.86);
+    line-height: 1.55;
+    transition: max-height 0.45s ease, opacity 0.35s ease, margin-top 0.35s ease, padding-top 0.35s ease;
 }
 
+.node-card:hover .node-body,
 .node-card.active .node-body {
-    display: block;
-    animation: fadeIn 0.3s ease;
+    max-height: 220px;
+    opacity: 1;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top-color: rgba(212, 175, 55, 0.25);
 }
 
 /* Arsenal Tecnológico & Matriz */
@@ -370,87 +438,79 @@ body {
     width: 100%;
     padding: 14px 20px;
     border-radius: 14px;
-    background: var(--card-bg);
-    border: 1px solid var(--border-gold);
-    color: #ffffff;
-    font-weight: 600;
-    font-size: 0.96rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    overflow: hidden;
-    backdrop-filter: blur(12px);
-    transition: all 0.25s ease;
-    text-decoration: none !important;
-}
 
+background: var(--card-bg);
+border: 1px solid var(--border-gold);
+color: #ffffff;
+font-weight: 600;
+font-size: 0.96rem;
+display: flex;
+align-items: center;
+justify-content: space-between;
+cursor: pointer;
+overflow: hidden;
+backdrop-filter: blur(12px);
+transition: all 0.25s ease;
+text-decoration: none !important;
+}
 .cyber-btn::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 224, 130, 0.22), transparent);
-    transform: skewX(-25deg);
-    transition: left 0.6s ease;
+content: "";
+position: absolute;
+top: 0;
+left: -100%;
+width: 60%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255, 224, 130, 0.22), transparent);
+transform: skewX(-25deg);
+transition: left 0.6s ease;
 }
-
 .cyber-btn:hover::before {
-    left: 140%;
+left: 140%;
 }
-
 .cyber-btn:hover {
-    border-color: var(--gold-bright);
-    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.28);
-    transform: translateY(-2px);
-    color: var(--gold-bright);
+border-color: var(--gold-bright);
+box-shadow: 0 8px 25px rgba(212, 175, 55, 0.28);
+transform: translateY(-2px);
+color: var(--gold-bright);
 }
-
 .cyber-btn.featured {
-    border: 1px solid var(--gold-primary);
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(16, 17, 23, 0.88));
+border: 1px solid var(--gold-primary);
+background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(16, 17, 23, 0.88));
 }
-
 .btn-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    padding: 3px 9px;
-    border-radius: 6px;
-    background: rgba(212, 175, 55, 0.2);
-    color: var(--gold-bright);
-    border: 1px solid rgba(212, 175, 55, 0.4);
+font-family: 'JetBrains Mono', monospace;
+font-size: 0.7rem;
+padding: 3px 9px;
+border-radius: 6px;
+background: rgba(212, 175, 55, 0.2);
+color: var(--gold-bright);
+border: 1px solid rgba(212, 175, 55, 0.4);
 }
-
 /* Terminal Lua interactiva */
 .lua-terminal {
-    display: none;
-    background: #0b0c10;
-    border: 1px solid rgba(212, 175, 55, 0.45);
-    border-radius: 14px;
-    padding: 16px;
-    text-align: left;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.82rem;
-    color: #e2e8f0;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+display: none;
+background: #0b0c10;
+border: 1px solid rgba(212, 175, 55, 0.45);
+border-radius: 14px;
+padding: 16px;
+text-align: left;
+font-family: 'JetBrains Mono', monospace;
+font-size: 0.82rem;
+color: #e2e8f0;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
 }
-
 .lua-terminal.open {
-    display: block;
-    animation: fadeIn 0.3s ease;
+display: block;
+animation: fadeIn 0.3s ease;
 }
-
 .terminal-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 10px;
+padding-bottom: 8px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
-
 .copy-btn {
 background: rgba(212, 175, 55, 0.2);
 border: 1px solid var(--gold-primary);
@@ -460,17 +520,14 @@ padding: 3px 10px;
 border-radius: 6px;
 cursor: pointer;
 }
-
 .copy-btn:hover {
 background: var(--gold-primary);
 color: #000;
 }
-
 @keyframes fadeIn {
 from { opacity: 0; transform: translateY(-6px); }
 to { opacity: 1; transform: translateY(0); }
 }
-
 .footer-brand {
 margin-top: 42px;
 padding-top: 20px;
@@ -479,7 +536,6 @@ text-align: center;
 font-size: 0.86rem;
 color: rgba(255, 255, 255, 0.6);
 }
-
 .footer-brand a {
 color: var(--gold-bright);
 text-decoration: none;
