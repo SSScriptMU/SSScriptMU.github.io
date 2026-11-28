@@ -461,13 +461,19 @@ return AcluEvent</pre>
         const cursorRocket = document.getElementById('cursor-rocket');
 
         const GREETING = 'Hola, un gusto saludarte. Soy ACLUSCRIPT.';
-        const FAREWELL = 'Good bye… hasta la próxima. ¡Despegando!';
+        const FAREWELL = 'Good bye… hasta la próxima.';
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        let rocketState = 'docked';      // docked | launching | escort | landing
+        let rocketState = 'docked';      // docked | countdown | launching | escort | landing
         let escortActive = false;
         let escortRaf = null;
+        let countdownTimers = [];
         let rocketPos = { x: window.innerWidth - 90, y: window.innerHeight - 130 };
+
+        function clearCountdownTimers() {
+            countdownTimers.forEach(clearTimeout);
+            countdownTimers = [];
+        }
 
         // Saludo al pasar el cursor (solo en reposo); se oculta al salir
         rocketBot.addEventListener('mouseenter', () => {
@@ -481,15 +487,37 @@ return AcluEvent</pre>
         });
 
         function launchRocket() {
-            if (rocketState === 'launching' || rocketState === 'escort') return;
-            rocketState = 'launching';
-
-            // Despedida, burbuja visible y propulsor encendido
-            rocketMsg.innerText = FAREWELL;
+            if (rocketState !== 'docked') return;
+            rocketState = 'countdown';
             rocketBot.classList.remove('docked');
-            rocketBot.classList.add('speaking', 'launching');
+            rocketBot.classList.add('speaking', 'countdown');
 
-            // Ascenso sincronizado: el scroll sube al inicio al mismo ritmo que el cohete
+            // Cuenta regresiva de 3 segundos con despedida; luego se ordena el despegue
+            if (reduceMotion) {
+                rocketMsg.innerText = '¡Despegamos!';
+                beginLaunch();
+                return;
+            }
+            rocketMsg.innerText = FAREWELL + ' Despegue en 3…';
+            countdownTimers.push(setTimeout(() => {
+                rocketMsg.innerText = 'Despegue en 2…';
+            }, 1000));
+            countdownTimers.push(setTimeout(() => {
+                rocketMsg.innerText = 'Despegue en 1…';
+            }, 2000));
+            countdownTimers.push(setTimeout(() => {
+                rocketMsg.innerText = '¡Despegamos!';
+                beginLaunch();
+            }, 3000));
+        }
+
+        function beginLaunch() {
+            clearCountdownTimers();
+            rocketState = 'launching';
+            rocketBot.classList.remove('countdown');
+            rocketBot.classList.add('launching');
+
+            // Ascenso visible sincronizado: el scroll sube al inicio al mismo ritmo que el cohete
             const startY = window.scrollY || document.documentElement.scrollTop || 0;
             const duration = reduceMotion ? 0 : 1100;
 
@@ -506,15 +534,16 @@ return AcluEvent</pre>
                 requestAnimationFrame(syncScroll);
             }
 
-            // Al terminar el ascenso: nave principal oculta; escolta activa con el cursor
+            // Al terminar el ascenso: la nave principal se apaga suavemente y la
+            // escolta nace en la zona superior para seguir al cursor
             setTimeout(() => {
                 rocketBot.classList.add('gone');
                 rocketBot.classList.remove('speaking', 'launching');
                 escortActive = true;
                 rocketState = 'escort';
                 rocketPos = {
-                    x: (mouse.x != null ? mouse.x : window.innerWidth - 90) - 22,
-                    y: (mouse.y != null ? mouse.y : window.innerHeight - 130) - 29
+                    x: (mouse.x != null ? mouse.x : window.innerWidth * 0.5) - 22,
+                    y: (mouse.y != null ? mouse.y : 150) - 29
                 };
                 cursorRocket.classList.add('active');
                 startEscortLoop();
@@ -550,10 +579,11 @@ return AcluEvent</pre>
             if (rocketState !== 'escort') return;
             rocketState = 'landing';
             escortActive = false;
+            clearCountdownTimers();
             if (escortRaf) cancelAnimationFrame(escortRaf);
             cursorRocket.classList.remove('active');
 
-            rocketBot.classList.remove('gone', 'launching');
+            rocketBot.classList.remove('gone', 'launching', 'countdown');
             rocketBot.classList.add('landing');
             rocketMsg.innerText = GREETING;
 
