@@ -1,7 +1,5 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <title>SSScriptMU | ACLUSCRIPT • AI & Scripting</title>
@@ -17,7 +15,7 @@
         <!-- Avatar Orbital 3D -->
         <div class="avatar-container" id="avatar-tilt">
             <div class="orbital-ring"></div>
-            <div class="linktree"></div>
+            <img src="https://githubusercontent.com" alt="ACLUSCRIPT Avatar" class="linktree">
         </div>
 
         <h1 class="brand-title">⚡ SSScriptMU ⚡</h1>
@@ -46,57 +44,57 @@
             <strong>¡Hola! Soy SSScriptMU 👋</strong> — Desarrollador con raíces en el diseño gráfico y el ecosistema <strong>MuOnline</strong>. Combino criterio visual con programación e <strong>Inteligencia Artificial</strong> para construir automatizaciones, agentes y sistemas de scripting de alto impacto.
         </div>
 
-        <!-- SECCIÓN 01: EVOLUCIÓN INTERACTIVA POR NODOS -->
+        <!-- SECCIÓN 01: EVOLUCIÓN INTERACTIVA POR NODOS (OFF -> ON AL PASAR CURSOR) -->
         <div class="section-header">01. EVOLUCIÓN INTERACTIVA</div>
         <p style="text-align: left; font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-bottom: 10px;">
-            Toca cada nodo secuencialmente para desbloquear el siguiente nivel de trayectoria:
+            Desliza el cursor sobre cada nodo para encender su núcleo y explorar la trayectoria:
         </p>
 
         <div class="nodes-container">
-            <div class="node-card unlocked active" id="node-1" onclick="unlockNode(1)">
+            <div class="node-card" onmouseenter="setNodeState(this, true)" onmouseleave="setNodeState(this, false)" onclick="toggleNodeTouch(this)">
                 <div class="node-header">
                     <span>🟢 NODO 1: El Origen Creativo — Diseño Gráfico & MuOnline</span>
-                    <span class="node-status" id="status-1">ACTIVO</span>
+                    <span class="node-status"><span class="node-led"></span><span class="status-txt">OFF</span></span>
                 </div>
                 <div class="node-body">
                     Todo comenzó en el universo de <strong>MuOnline</strong>, dando mis primeros pasos como diseñador gráfico freelancer. Crear identidades visuales despertó en mí la curiosidad por entender cómo funcionaba el juego por dentro.
                 </div>
             </div>
 
-            <div class="node-card locked" id="node-2" onclick="unlockNode(2)">
+            <div class="node-card" onmouseenter="setNodeState(this, true)" onmouseleave="setNodeState(this, false)" onclick="toggleNodeTouch(this)">
                 <div class="node-header">
                     <span>🔵 NODO 2: El Salto al Código — Lua & ACLUSCRIPT</span>
-                    <span class="node-status" id="status-2">🔒 BLOQUEADO</span>
+                    <span class="node-status"><span class="node-led"></span><span class="status-txt">OFF</span></span>
                 </div>
                 <div class="node-body">
                     Esa curiosidad me llevó a escribir mis primeras líneas en <strong>Lua</strong>, dominando la lógica de eventos y servidores hasta crear <strong>ACLUSCRIPT</strong>, un sistema modular para potenciar servidores de MuOnline.
                 </div>
             </div>
 
-            <div class="node-card locked" id="node-3" onclick="unlockNode(3)">
+            <div class="node-card" onmouseenter="setNodeState(this, true)" onmouseleave="setNodeState(this, false)" onclick="toggleNodeTouch(this)">
                 <div class="node-header">
                     <span>🟣 NODO 3: Escalando Arquitectura — C++ y C#</span>
-                    <span class="node-status" id="status-3">🔒 BLOQUEADO</span>
+                    <span class="node-status"><span class="node-led"></span><span class="status-txt">OFF</span></span>
                 </div>
                 <div class="node-body">
                     Buscando mayor control, rendimiento y estructura, escalé hacia lenguajes compilados: explorando el bajo nivel con <strong>C++</strong> y la programación orientada a objetos con <strong>C#</strong>.
                 </div>
             </div>
 
-            <div class="node-card locked" id="node-4" onclick="unlockNode(4)">
+            <div class="node-card" onmouseenter="setNodeState(this, true)" onmouseleave="setNodeState(this, false)" onclick="toggleNodeTouch(this)">
                 <div class="node-header">
                     <span>🟠 NODO 4: La Revolución — Inteligencia Artificial & Agentes</span>
-                    <span class="node-status" id="status-4">🔒 BLOQUEADO</span>
+                    <span class="node-status"><span class="node-led"></span><span class="status-txt">OFF</span></span>
                 </div>
                 <div class="node-body">
                     Me sumergí en el ecosistema de la <strong>IA</strong>: diseñando agentes autónomos, construyendo automatizaciones inteligentes y dominando el <em>Prompt Engineering</em> como copiloto diario.
                 </div>
             </div>
 
-            <div class="node-card locked" id="node-5" onclick="unlockNode(5)">
+            <div class="node-card" onmouseenter="setNodeState(this, true)" onmouseleave="setNodeState(this, false)" onclick="toggleNodeTouch(this)">
                 <div class="node-header">
                     <span>🟡 NODO 5 (ACTUAL): Ingeniería Moderna — Python & Copilot</span>
-                    <span class="node-status" id="status-5">🔒 BLOQUEADO</span>
+                    <span class="node-status"><span class="node-led"></span><span class="status-txt">OFF</span></span>
                 </div>
                 <div class="node-body">
                     <strong>Foco Actual:</strong> Python, Agentes IA, GitHub Copilot y Git/GitHub. Conectando creatividad, código y agentes de IA para construir soluciones escalables.
@@ -220,108 +218,123 @@ this.size = Math.random() * 2 + 0.8;
 this.vx = (Math.random() - 0.5) * 0.65;
 this.vy = (Math.random() - 0.5) * 0.65;
 }
-update() {
-this.x += this.vx;
-this.y += this.vy;
-if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-}
-draw() {
-ctx.fillStyle = 'rgba(212, 175, 55, 0.72)';
-ctx.beginPath();
-ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-ctx.fill();
-}
-}
-function initParticles() {
-particles = [];
-const count = Math.min(70, Math.floor((canvas.width * canvas.height) / 15000));
-for (let i = 0; i < count; i++) particles.push(new Particle());
-}
-function animateParticles() {
-ctx.clearRect(0, 0, canvas.width, canvas.height);
-for (let i = 0; i < particles.length; i++) {
-particles[i].update();
-particles[i].draw();
-if (mouse.x !== null) {
-const dx = particles[i].x - mouse.x;
-const dy = particles[i].y - mouse.y;
-const dist = Math.sqrt(dx * dx + dy * dy);
-if (dist < mouse.radius) {
-ctx.strokeStyle = rgba(255, 224, 130, ${1 - dist / mouse.radius});
-ctx.lineWidth = 0.85;
-ctx.beginPath();
-ctx.moveTo(particles[i].x, particles[i].y);
-ctx.lineTo(mouse.x, mouse.y);
-ctx.stroke();
-}
-}
-for (let j = i + 1; j < particles.length; j++) {
-const dx = particles[i].x - particles[j].x;
-const dy = particles[i].y - particles[j].y;
-const dist = Math.sqrt(dx * dx + dy * dy);
-if (dist < 110) {
-ctx.strokeStyle = rgba(212, 175, 55, ${0.2 * (1 - dist / 110)});
-ctx.lineWidth = 0.6;
-ctx.beginPath();
-ctx.moveTo(particles[i].x, particles[i].y);
-ctx.lineTo(particles[j].x, particles[j].y);
-ctx.stroke();
-}
-}
-}
-requestAnimationFrame(animateParticles);
-}
-initParticles();
-animateParticles();
-// 2. Efecto 3D Tilt en el avatar
-const avatarBox = document.getElementById('avatar-tilt');
-const avatarImg = avatarBox.querySelector('.linktree');
-avatarBox.addEventListener('mousemove', (e) => {
-const rect = avatarBox.getBoundingClientRect();
-const x = (e.clientX - rect.left) / rect.width - 0.5;
-const y = (e.clientY - rect.top) / rect.height - 0.5;
-avatarImg.style.transform = rotateY(${x * 28}deg) rotateX(${-y * 28}deg) scale(1.06);
-});
-avatarBox.addEventListener('mouseleave', () => {
-avatarImg.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
-});
-// 3. Efecto Scramble en subtítulo
-const subtitle = document.getElementById('scramble-text');
-const targetText = subtitle.innerText;
-const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
-let iteration = 0;
-const scrambleInterval = setInterval(() => {
-subtitle.innerText = targetText.split('').map((letter, idx) => {
-if (idx < iteration || letter === ' ') return targetText[idx];
-return chars[Math.floor(Math.random() * chars.length)];
-}).join('');
-if (iteration >= targetText.length) clearInterval(scrambleInterval);
-iteration += 1 / 2;
-}, 22);
-// 4. Sistema de desbloqueo secuencial de Nodos
-let maxUnlocked = 1;
-function unlockNode(num) {
-if (num > maxUnlocked) return;
-const current = document.getElementById(node-${num});
-current.classList.toggle('active');
-if (num === maxUnlocked && maxUnlocked < 5) {
-maxUnlocked++;
-const nextNode = document.getElementById(node-${maxUnlocked});
-const nextStatus = document.getElementById(status-${maxUnlocked});
-nextNode.classList.remove('locked');
-nextNode.classList.add('unlocked');
-nextStatus.innerText = 'DESBLOQUEADO';
-}
-}
-// 5. Terminal Lua + Copiar código
-function toggleTerminal() {
-document.getElementById('lua-box').classList.toggle('open');
-}
-function copyLuaCode(btn) {
-const code = document.getElementById('lua-code').innerText;
-navigator.clipboard.writeText(code);
-btn.innerText = '¡Copiado!';
-setTimeout(() => { btn.innerText = 'Copiar código'; }, 2000);
-}
-<FollowUp>
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(212, 175, 55, 0.72)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(70, Math.floor((canvas.width * canvas.height) / 15000));
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                if (mouse.x !== null) {
+                    const dx = particles[i].x - mouse.x;
+                    const dy = particles[i].y - mouse.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < mouse.radius) {
+                        ctx.strokeStyle = `rgba(255, 224, 130, ${1 - dist / mouse.radius})`;
+                        ctx.lineWidth = 0.85;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 110) {
+                        ctx.strokeStyle = `rgba(212, 175, 55, ${0.2 * (1 - dist / 110)})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        initParticles();
+        animateParticles();
+
+        // 2. Efecto 3D Tilt en el avatar
+        const avatarBox = document.getElementById('avatar-tilt');
+        const avatarImg = avatarBox.querySelector('.linktree');
+        avatarBox.addEventListener('mousemove', (e) => {
+            const rect = avatarBox.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            avatarImg.style.transform = `rotateY(${x * 28}deg) rotateX(${-y * 28}deg) scale(1.06)`;
+        });
+        avatarBox.addEventListener('mouseleave', () => {
+            avatarImg.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+        });
+
+        // 3. Efecto Scramble en subtítulo
+        const subtitle = document.getElementById('scramble-text');
+        const targetText = subtitle.innerText;
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
+        let iteration = 0;
+        const scrambleInterval = setInterval(() => {
+            subtitle.innerText = targetText.split('').map((letter, idx) => {
+                if (idx < iteration || letter === ' ') return targetText[idx];
+                return chars[Math.floor(Math.random() * chars.length)];
+            }).join('');
+            if (iteration >= targetText.length) clearInterval(scrambleInterval);
+            iteration += 1 / 2;
+        }, 22);
+
+        // 4. Control de encendido/apagado de Nodos y luz LED al pasar el cursor
+        function setNodeState(card, isOn) {
+            const label = card.querySelector('.status-txt');
+            if (isOn) {
+                card.classList.add('active');
+                if (label) label.innerText = 'ON';
+            } else {
+                card.classList.remove('active');
+                if (label) label.innerText = 'OFF';
+            }
+        }
+
+        // Soporte táctil para dispositivos móviles
+        function toggleNodeTouch(card) {
+            const isCurrentlyOn = card.classList.contains('active');
+            document.querySelectorAll('.node-card').forEach(n => setNodeState(n, false));
+            setNodeState(card, !isCurrentlyOn);
+        }
+
+        // 5. Terminal Lua + Copiar código
+        function toggleTerminal() {
+            document.getElementById('lua-box').classList.toggle('open');
+        }
+
+        function copyLuaCode(btn) {
+            const code = document.getElementById('lua-code').innerText;
+            navigator.clipboard.writeText(code);
+            btn.innerText = '¡Copiado!';
+            setTimeout(() => { btn.innerText = 'Copiar código'; }, 2000);
+        }
+    </script>
+</body>
+</html>
