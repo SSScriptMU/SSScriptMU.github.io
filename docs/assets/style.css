@@ -1,76 +1,259 @@
+@import url('https://googleapis.com');
+
+:root {
+    --gold-primary: #d4af37;
+    --gold-bright: #ffe082;
+    --bg-dark: #070709;
+    --card-bg: rgba(18, 18, 24, 0.65);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
     width: 100%;
     min-height: 100vh;
-    margin: 0;
-    color: #fff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(-45deg, #0a0a0a, #1c1915, #3d2e14, #121212);
-    background-size: 400% 400%;
-    animation: Gradient 14s ease infinite;
+    background-color: var(--bg-dark);
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+    position: relative;
 }
 
-@keyframes Gradient {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
+/* Lienzo de partículas interactivas de fondo */
+#neural-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
 }
 
-.backdrop {
-    box-shadow: 0px 8px 25px rgba(212, 175, 55, 0.35);
-    border: 2px solid #d4af37;
+/* Resplandor ambiental dorado detrás del avatar */
+.ambient-glow {
+    position: fixed;
+    top: 15%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, rgba(7, 7, 9, 0) 70%);
+    z-index: 0;
+    pointer-events: none;
+    animation: pulseGlow 6s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+}
+
+.main-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 45px 20px 30px;
+}
+
+/* Avatar con anillo orbital giratorio */
+.avatar-container {
+    position: relative;
+    width: 146px;
+    height: 146px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 800px;
+}
+
+.orbital-ring {
+    position: absolute;
+    inset: 0;
     border-radius: 50%;
+    border: 2px dashed rgba(212, 175, 55, 0.55);
+    animation: spinRing 18s linear infinite;
+}
+
+@keyframes spinRing {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
 
 .linktree {
     width: 130px;
     height: 130px;
-    background-image: url("https://avatars.githubusercontent.com/u/203898314?s=400&u=89585e8c887182f647d1751cbea4c7337c2f2d62&v=4");
+    border-radius: 50%;
+    background-image: url("https://githubusercontent.com");
     background-size: cover;
-    background-repeat: no-repeat;
-    background-position: 50% 50%;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-position: center;
+    border: 2px solid var(--gold-bright);
+    box-shadow: 0 0 28px rgba(212, 175, 55, 0.45);
+    transition: transform 0.15s ease-out, box-shadow 0.3s ease;
 }
 
-.linktree:hover {
-    transform: scale(1.05);
-    box-shadow: 0px 10px 30px rgba(243, 207, 101, 0.55);
+.brand-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 1.85rem;
+    letter-spacing: 3px;
+    margin-top: 20px;
+    background: linear-gradient(90deg, #ffffff, var(--gold-bright), #ffffff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineText 5s linear infinite;
 }
 
-/* Estilo profesional para los botones sobre fondo oscuro/dorado */
-.btn-outline-light {
-    border-color: rgba(212, 175, 55, 0.6) !important;
-    color: #ffffff !important;
-    background-color: rgba(255, 255, 255, 0.04) !important;
-    backdrop-filter: blur(6px);
-    transition: all 0.25s ease !important;
+@keyframes shineText {
+    to { background-position: 200% center; }
 }
 
-.btn-outline-light:hover {
-    background: linear-gradient(90deg, #d4af37, #f3cf65) !important;
-    border-color: #f3cf65 !important;
-    color: #0a0a0a !important;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    color: var(--gold-bright);
+    margin-top: 8px;
 }
 
-.shake {
-    animation: shake-animation 5s ease infinite;
-    transform-origin: 50% 50%;
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #00e676;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #00e676;
+    animation: blink 1.8s infinite;
 }
 
-@keyframes shake-animation {
-    0% { transform: translate(0, 0); }
-    1.78571% { transform: translate(4px, 0); }
-    3.57143% { transform: translate(0, 0); }
-    5.35714% { transform: translate(4px, 0); }
-    7.14286% { transform: translate(0, 0); }
-    8.92857% { transform: translate(4px, 0); }
-    10.71429% { transform: translate(0, 0); }
-    100% { transform: translate(0, 0); }
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+.subtitle-scramble {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.95rem;
+    margin-top: 12px;
+    min-height: 24px;
+    font-family: monospace;
+}
+
+/* Botones Cyber-Card 3D */
+.links-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.cyber-btn {
+    position: relative;
+    width: 100%;
+    padding: 15px 22px;
+    border-radius: 16px;
+    background: var(--card-bg);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none !important;
+}
+
+.cyber-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 224, 130, 0.22), transparent);
+    transform: skewX(-25deg);
+    transition: left 0.6s ease;
+}
+
+.cyber-btn:hover::before {
+    left: 140%;
+}
+
+.cyber-btn:hover {
+    border-color: var(--gold-bright);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.28);
+    transform: translateY(-3px) scale(1.01);
+    color: var(--gold-bright);
+}
+
+.cyber-btn.featured {
+    border: 1px solid var(--gold-primary);
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(18, 18, 24, 0.85));
+}
+
+.btn-tag {
+    font-size: 0.72rem;
+    padding: 3px 9px;
+    border-radius: 8px;
+    background: rgba(212, 175, 55, 0.2);
+    color: var(--gold-bright);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+/* Terminal Lua desplegable */
+.lua-terminal {
+    display: none;
+    margin-top: 18px;
+    background: #0d0e12;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: left;
+    font-family: 'Courier New', monospace;
+    font-size: 0.84rem;
+    color: #e2e8f0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.lua-terminal.open {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.footer-brand {
+    margin-top: 38px;
+    text-align: center;
+    font-size: 0.88rem;
+}
+
+.footer-brand a {
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-brand a:hover {
+    color: var(--gold-bright);
 }
