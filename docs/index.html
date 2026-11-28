@@ -2,63 +2,68 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>SSScriptMU | ACLUSCRIPT • AI & Scripting</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070709">
+    <title>SSScriptMU | ACLUSCRIPT · AI & Scripting</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 88'%3E%3Cpath d='M32 6 C20 20 18 42 20 61 L44 61 C46 42 44 20 32 6 Z' fill='%23d4af37'/%3E%3Ccircle cx='32' cy='39' r='8' fill='%23070709'/%3E%3Cpath d='M25 66 C25 66 21 78 32 86 C43 78 39 66 39 66 Z' fill='%23ff6d00'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/style.css">
 </head>
 
 <body>
-    <canvas id="neural-canvas"></canvas>
-    <div class="ambient-glow"></div>
+    <canvas id="neural-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-glow" aria-hidden="true"></div>
 
     <div class="main-wrapper">
-        
+
         <!-- ==============================================================
              INICIO: AVATAR ORBITAL 3D (Carga limpia desde CSS sin texto alt)
              ============================================================== -->
         <div class="avatar-container" id="avatar-tilt">
-            <div class="orbital-ring"></div>
-            <div class="linktree"></div>
+            <div class="orbital-ring" aria-hidden="true"></div>
+            <div class="linktree" role="img" aria-label="Avatar de SSScriptMU"></div>
         </div>
         <!-- FIN: AVATAR ORBITAL 3D -->
 
-        <h1 class="brand-title">⚡ SSScriptMU ⚡</h1>
+        <h1 class="brand-title">SSScriptMU</h1>
 
         <div class="status-badge">
-            <span class="status-dot"></span>
-            <span>ACLUSCRIPT ENGINE • ONLINE</span>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>ACLUSCRIPT ENGINE · ONLINE</span>
         </div>
 
-        <p class="subtitle-scramble" id="scramble-text">AI & Automation Developer • Scripting Specialist • Creative Coder</p>
+        <p class="subtitle-scramble" id="scramble-text">AI & Automation Developer · Scripting Specialist · Creative Coder</p>
 
         <!-- Ecuación Maestra de Arquitectura -->
         <div class="formula-card">
             <div class="formula-title">Arquitectura SSScriptMU</div>
             <div class="formula-grid">
-                <div class="f-box">🎨 Diseño Gráfico<span>Visión</span></div>
+                <div class="f-box">Diseño Gráfico<span>Visión</span></div>
                 <div class="f-op">+</div>
-                <div class="f-box">⚙️ Lua → C++ → C#<span>Arquitectura</span></div>
+                <div class="f-box">Lua · C++ · C#<span>Arquitectura</span></div>
                 <div class="f-op">+</div>
-                <div class="f-box">🤖 Python × Agentes IA<span>Automatización</span></div>
+                <div class="f-box">Python · Agentes IA<span>Automatización</span></div>
             </div>
         </div>
 
         <!-- Bio Destacada -->
         <div class="bio-quote">
-            <strong>¡Hola! Soy SSScriptMU 👋</strong> — Desarrollador con raíces en el diseño gráfico y el ecosistema <strong>MuOnline</strong>. Combino criterio visual con programación e <strong>Inteligencia Artificial</strong> para construir automatizaciones, agentes y sistemas de scripting de alto impacto.
+            <strong>¡Hola! Soy SSScriptMU</strong> — Desarrollador con raíces en el diseño gráfico y el ecosistema <strong>MuOnline</strong>. Combino criterio visual con programación e <strong>Inteligencia Artificial</strong> para construir automatizaciones, agentes y sistemas de scripting de alto impacto.
         </div>
 
         <!-- SECCIÓN 01: EVOLUCIÓN INTERACTIVA POR NODOS (OFF -> ON AL PASAR CURSOR) -->
         <div class="section-header">01. EVOLUCIÓN INTERACTIVA</div>
-        <p style="text-align: left; font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-bottom: 10px;">
+        <p class="section-hint">
             Desliza el cursor sobre cada nodo para encender su núcleo y explorar la trayectoria:
         </p>
 
         <div class="nodes-container">
             <div class="node-card" onmouseenter="setNodeState(this, true)" onmouseleave="setNodeState(this, false)" onclick="toggleNodeTouch(this)">
                 <div class="node-header">
-                    <span>🟢 NODO 1: El Origen Creativo — Diseño Gráfico & MuOnline</span>
-                    <span class="node-status"><span class="node-led"></span><span class="status-txt">OFF</span></span>
+                    <span>NODO 1: El Origen Creativo — Diseño Gráfico & MuOnline</span>
+                    <span class="node-status"><span class="node-led" aria-hidden="true"></span><span class="status-txt">OFF</span></span>
                 </div>
                 <div class="node-body">
                     Todo comenzó en el universo de <strong>MuOnline</strong>, dando mis primeros pasos como diseñador gráfico freelancer. Crear identidades visuales despertó en mí la curiosidad por entender cómo funcionaba el juego por dentro.
@@ -67,8 +72,8 @@
 
             <div class="node-card" onmouseenter="setNodeState(this, true)" onmouseleave="setNodeState(this, false)" onclick="toggleNodeTouch(this)">
                 <div class="node-header">
-                    <span>🔵 NODO 2: El Salto al Código — Lua & ACLUSCRIPT</span>
-                    <span class="node-status"><span class="node-led"></span><span class="status-txt">OFF</span></span>
+                    <span>NODO 2: El Salto al Código — Lua & ACLUSCRIPT</span>
+                    <span class="node-status"><span class="node-led" aria-hidden="true"></span><span class="status-txt">OFF</span></span>
                 </div>
                 <div class="node-body">
                     Esa curiosidad me llevó a escribir mis primeras líneas en <strong>Lua</strong>, dominando la lógica de eventos y servidores hasta crear <strong>ACLUSCRIPT</strong>, un sistema modular para potenciar servidores de MuOnline.
@@ -77,8 +82,8 @@
 
             <div class="node-card" onmouseenter="setNodeState(this, true)" onmouseleave="setNodeState(this, false)" onclick="toggleNodeTouch(this)">
                 <div class="node-header">
-                    <span>🟣 NODO 3: Escalando Arquitectura — C++ y C#</span>
-                    <span class="node-status"><span class="node-led"></span><span class="status-txt">OFF</span></span>
+                    <span>NODO 3: Escalando Arquitectura — C++ y C#</span>
+                    <span class="node-status"><span class="node-led" aria-hidden="true"></span><span class="status-txt">OFF</span></span>
                 </div>
                 <div class="node-body">
                     Buscando mayor control, rendimiento y estructura, escalé hacia lenguajes compilados: explorando el bajo nivel con <strong>C++</strong> y la programación orientada a objetos con <strong>C#</strong>.
@@ -87,8 +92,8 @@
 
             <div class="node-card" onmouseenter="setNodeState(this, true)" onmouseleave="setNodeState(this, false)" onclick="toggleNodeTouch(this)">
                 <div class="node-header">
-                    <span>🟠 NODO 4: La Revolución — Inteligencia Artificial & Agentes</span>
-                    <span class="node-status"><span class="node-led"></span><span class="status-txt">OFF</span></span>
+                    <span>NODO 4: La Revolución — Inteligencia Artificial & Agentes</span>
+                    <span class="node-status"><span class="node-led" aria-hidden="true"></span><span class="status-txt">OFF</span></span>
                 </div>
                 <div class="node-body">
                     Me sumergí en el ecosistema de la <strong>IA</strong>: diseñando agentes autónomos, construyendo automatizaciones inteligentes y dominando el <em>Prompt Engineering</em> como copiloto diario.
@@ -97,8 +102,8 @@
 
             <div class="node-card" onmouseenter="setNodeState(this, true)" onmouseleave="setNodeState(this, false)" onclick="toggleNodeTouch(this)">
                 <div class="node-header">
-                    <span>🟡 NODO 5 (ACTUAL): Ingeniería Moderna — Python & Copilot</span>
-                    <span class="node-status"><span class="node-led"></span><span class="status-txt">OFF</span></span>
+                    <span>NODO 5 (ACTUAL): Ingeniería Moderna — Python & Copilot</span>
+                    <span class="node-status"><span class="node-led" aria-hidden="true"></span><span class="status-txt">OFF</span></span>
                 </div>
                 <div class="node-body">
                     <strong>Foco Actual:</strong> Python, Agentes IA, GitHub Copilot y Git/GitHub. Conectando creatividad, código y agentes de IA para construir soluciones escalables.
@@ -109,33 +114,33 @@
         <!-- SECCIÓN 02: ARSENAL TECNOLÓGICO -->
         <div class="section-header">02. ARSENAL TECNOLÓGICO</div>
         <div class="skills-pills">
-            <span class="skill-pill">🐍 Python</span>
-            <span class="skill-pill">🌙 Lua</span>
-            <span class="skill-pill">⚙️ C++</span>
-            <span class="skill-pill">🔷 C#</span>
-            <span class="skill-pill">🤖 Agentes IA</span>
-            <span class="skill-pill">⚡ Automatizaciones</span>
-            <span class="skill-pill">🧠 Prompt Engineering</span>
-            <span class="skill-pill">🚀 GitHub Copilot</span>
-            <span class="skill-pill">🔧 Git & GitHub</span>
-            <span class="skill-pill">🎨 Diseño Gráfico</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">Lua</span>
+            <span class="skill-pill">C++</span>
+            <span class="skill-pill">C#</span>
+            <span class="skill-pill">Agentes IA</span>
+            <span class="skill-pill">Automatizaciones</span>
+            <span class="skill-pill">Prompt Engineering</span>
+            <span class="skill-pill">GitHub Copilot</span>
+            <span class="skill-pill">Git & GitHub</span>
+            <span class="skill-pill">Diseño Gráfico</span>
         </div>
 
         <div class="matrix-grid">
             <div class="matrix-item">
-                <h4>🐍 Desarrollo Principal</h4>
+                <h4>Desarrollo Principal</h4>
                 <p>Python para automatización, scripts inteligentes y backend.</p>
             </div>
             <div class="matrix-item">
-                <h4>🎮 Scripting & Sistemas</h4>
+                <h4>Scripting & Sistemas</h4>
                 <p>Lua, C++ y C# para ACLUSCRIPT y servidores MuOnline.</p>
             </div>
             <div class="matrix-item">
-                <h4>🤖 Inteligencia Artificial</h4>
+                <h4>Inteligencia Artificial</h4>
                 <p>Agentes IA, Prompt Engineering y desarrollo asistido.</p>
             </div>
             <div class="matrix-item">
-                <h4>🎨 Base Creativa</h4>
+                <h4>Base Creativa</h4>
                 <p>Criterio estético, UI/UX y atención al detalle visual.</p>
             </div>
         </div>
@@ -143,13 +148,13 @@
         <!-- SECCIÓN 03: CONEXIONES & PROYECTO ACLUSCRIPT -->
         <div class="section-header">03. PROYECTO ACLUSCRIPT & REDES</div>
         <div class="links-stack">
-            <a href="https://github.com/SSScriptMU" target="_blank" class="cyber-btn featured">
-                <span>⚡ Perfil Oficial de GitHub</span>
+            <a href="https://github.com/SSScriptMU" target="_blank" rel="noopener" class="cyber-btn featured">
+                <span>Perfil Oficial de GitHub</span>
                 <span class="btn-tag">@SSScriptMU</span>
             </a>
 
             <button type="button" class="cyber-btn" onclick="toggleTerminal()">
-                <span>💻 Ver Arquitectura Modular en Lua (ACLUSCRIPT)</span>
+                <span>Ver Arquitectura Modular en Lua (ACLUSCRIPT)</span>
                 <span class="btn-tag">CÓDIGO LUA</span>
             </button>
 
@@ -173,77 +178,78 @@ end
 return AcluEvent</pre>
             </div>
 
-            <a href="https://github.com/SSScriptMU?tab=repositories" target="_blank" class="cyber-btn">
-                <span>📂 Explorar Repositorios</span>
+            <a href="https://github.com/SSScriptMU?tab=repositories" target="_blank" rel="noopener" class="cyber-btn">
+                <span>Explorar Repositorios</span>
                 <span class="btn-tag">4 REPOS</span>
             </a>
 
-            <a href="https://github.com/SSScriptMU" target="_blank" class="cyber-btn">
-                <span>🔗 Conecta en LinkedIn</span>
+            <a href="https://github.com/SSScriptMU" target="_blank" rel="noopener" class="cyber-btn">
+                <span>Conecta en LinkedIn</span>
                 <span class="btn-tag">COLABORAR</span>
             </a>
 
-            <a href="https://github.com/SSScriptMU" target="_blank" class="cyber-btn">
-                <span>▶ Canal de YouTube</span>
+            <a href="https://github.com/SSScriptMU" target="_blank" rel="noopener" class="cyber-btn">
+                <span>Canal de YouTube</span>
                 <span class="btn-tag">SHOWCASE</span>
             </a>
         </div>
 
         <footer class="footer-brand">
             <p style="margin-bottom: 6px;"><em>Abierto a proyectos de automatización con IA, scripting avanzado y desarrollo en Python.</em></p>
-            <a href="https://github.com/SSScriptMU" target="_blank">Creado por <strong>ACLUSCRIPT</strong></a>
+            <a href="https://github.com/SSScriptMU" target="_blank" rel="noopener">Creado por <strong>ACLUSCRIPT</strong></a>
         </footer>
 
         <!-- ==================================================================
-         INICIO: ROBOT PILOTO EN PLATAFORMA (Saludo, Despedida y Despegue)
-         ================================================================== -->
-    <div class="rocket-bot-wrapper" id="rocket-bot" onclick="launchRocket()" title="Clic para despegar">
-        <!-- Globo de diálogo dinámico (cambia entre saludo y despedida) -->
-        <div class="rocket-speech" id="rocket-msg">Helloo, un gusto saludarte soy ACLUSCRIPT 👋</div>
+             ROBOT PILOTO EN PLATAFORMA
+             - Reposo: saludo SOLO al pasar el cursor
+             - Clic en "Despegar": despedida + ascenso sincronizado con scroll
+             - Escolta: flota siguiendo el cursor; aterriza al volver al final
+             ================================================================== -->
+        <div class="rocket-bot-wrapper docked" id="rocket-bot">
+            <div class="rocket-speech" id="rocket-msg" aria-live="polite">Hola, un gusto saludarte. Soy ACLUSCRIPT.</div>
 
-        <!-- Gráfico vectorial del cohete y el robot -->
-        <svg class="rocket-svg" viewBox="0 0 64 88" fill="none" xmlns="http://w3.org">
+            <button type="button" class="rocket-launch-btn" id="launch-btn"
+                    aria-label="Despegar con el cohete ACLUSCRIPT" title="Pulsar para despegar">
+                <svg class="rocket-svg" viewBox="0 0 64 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <g class="flame-core">
+                        <path d="M25 66 C25 66 21 78 32 86 C43 78 39 66 39 66 Z" fill="#ff6d00"/>
+                        <path d="M28 66 C28 66 26 74 32 80 C38 74 36 66 36 66 Z" fill="#ffe082"/>
+                    </g>
+                    <path d="M18 48 L8 62 L20 60 Z" fill="#d4af37"/>
+                    <path d="M46 48 L56 62 L44 60 Z" fill="#d4af37"/>
+                    <rect x="24" y="61" width="16" height="5" rx="2" fill="#3a3d46"/>
+                    <path d="M32 6 C20 20 18 42 20 61 L44 61 C46 42 44 20 32 6 Z" fill="#161821" stroke="#ffe082" stroke-width="2"/>
+                    <path d="M32 6 C26 13 23 19 22 23 L42 23 C41 19 38 13 32 6 Z" fill="#d4af37"/>
+                    <circle cx="32" cy="39" r="10" fill="#090a0f" stroke="#ffe082" stroke-width="2"/>
+                    <rect x="26" y="34" width="12" height="9" rx="2.5" fill="#d4af37"/>
+                    <line x1="32" y1="34" x2="32" y2="30" stroke="#ffe082" stroke-width="1.5"/>
+                    <circle cx="32" cy="29.5" r="1.5" fill="#00e676"/>
+                    <circle cx="29.5" cy="38.5" r="1.5" fill="#00e676"/>
+                    <circle cx="34.5" cy="38.5" r="1.5" fill="#00e676"/>
+                </svg>
+                <span class="launch-btn-label">Despegar</span>
+            </button>
+        </div>
+
+        <!-- NAVE ESCOLTA: vuela siguiendo el cursor tras el despegue -->
+        <svg class="cursor-rocket" id="cursor-rocket" viewBox="0 0 64 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <g class="flame-core">
                 <path d="M25 66 C25 66 21 78 32 86 C43 78 39 66 39 66 Z" fill="#ff6d00"/>
                 <path d="M28 66 C28 66 26 74 32 80 C38 74 36 66 36 66 Z" fill="#ffe082"/>
             </g>
             <path d="M18 48 L8 62 L20 60 Z" fill="#d4af37"/>
             <path d="M46 48 L56 62 L44 60 Z" fill="#d4af37"/>
-            <rect x="24" y="61" width="16" height="5" rx="2" fill="#3a3d46"/>
             <path d="M32 6 C20 20 18 42 20 61 L44 61 C46 42 44 20 32 6 Z" fill="#161821" stroke="#ffe082" stroke-width="2"/>
-            <path d="M32 6 C26 13 23 19 22 23 L42 23 C41 19 38 13 32 6 Z" fill="#d4af37"/>
-            <circle cx="32" cy="39" r="10" fill="#090a0f" stroke="#ffe082" stroke-width="2"/>
-            <rect x="26" y="34" width="12" height="9" rx="2.5" fill="#d4af37"/>
-            <line x1="32" y1="34" x2="32" y2="30" stroke="#ffe082" stroke-width="1.5"/>
-            <circle cx="32" cy="29.5" r="1.5" fill="#00e676"/>
-            <circle cx="29.5" cy="38.5" r="1.5" fill="#00e676"/>
-            <circle cx="34.5" cy="38.5" r="1.5" fill="#00e676"/>
+            <circle cx="32" cy="39" r="9" fill="#090a0f" stroke="#ffe082" stroke-width="2"/>
+            <rect x="27" y="35" width="10" height="7" rx="2" fill="#d4af37"/>
+            <circle cx="30" cy="38.5" r="1.3" fill="#00e676"/>
+            <circle cx="34" cy="38.5" r="1.3" fill="#00e676"/>
         </svg>
+
     </div>
-    <!-- FIN: ROBOT PILOTO EN PLATAFORMA -->
 
     <!-- ==================================================================
-         INICIO: NAVE ESCOLTA (Vuela siguiendo el cursor tras el despegue)
-         ================================================================== -->
-    <svg class="cursor-rocket" id="cursor-rocket" viewBox="0 0 64 88" fill="none" xmlns="http://w3.org">
-        <g class="flame-core">
-            <path d="M25 66 C25 66 21 78 32 86 C43 78 39 66 39 66 Z" fill="#ff6d00"/>
-            <path d="M28 66 C28 66 26 74 32 80 C38 74 36 66 36 66 Z" fill="#ffe082"/>
-        </g>
-        <path d="M18 48 L8 62 L20 60 Z" fill="#d4af37"/>
-        <path d="M46 48 L56 62 L44 60 Z" fill="#d4af37"/>
-        <path d="M32 6 C20 20 18 42 20 61 L44 61 C46 42 44 20 32 6 Z" fill="#161821" stroke="#ffe082" stroke-width="2"/>
-        <circle cx="32" cy="39" r="9" fill="#090a0f" stroke="#ffe082" stroke-width="2"/>
-        <rect x="27" y="35" width="10" height="7" rx="2" fill="#d4af37"/>
-        <circle cx="30" cy="38.5" r="1.3" fill="#00e676"/>
-        <circle cx="34" cy="38.5" r="1.3" fill="#00e676"/>
-    </svg>
-    <!-- FIN: NAVE ESCOLTA -->
-
-    </div>
-
-        <!-- ==================================================================
-         INICIO: MOTORES INTERACTIVOS JAVASCRIPT (ACLUSCRIPT CORE)
+         MOTORES INTERACTIVOS JAVASCRIPT (ACLUSCRIPT CORE)
          ================================================================== -->
     <script>
         /* ------------------------------------------------------------------
@@ -252,7 +258,7 @@ return AcluEvent</pre>
         const canvas = document.getElementById('neural-canvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
-        let mouse = { x: null, y: null, radius: 135 };
+        const mouse = { x: null, y: null, radius: 135 };
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
@@ -265,6 +271,12 @@ return AcluEvent</pre>
             mouse.x = e.x;
             mouse.y = e.y;
         });
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                mouse.x = e.touches[0].clientX;
+                mouse.y = e.touches[0].clientY;
+            }
+        }, { passive: true });
 
         class Particle {
             constructor() {
@@ -352,7 +364,6 @@ return AcluEvent</pre>
         });
         /* FIN MÓDULO 2 */
 
-
         /* ------------------------------------------------------------------
            MÓDULO 3: DECODIFICACIÓN DE TEXTO (SCRAMBLE) EN SUBTÍTULO
            ------------------------------------------------------------------ */
@@ -370,7 +381,6 @@ return AcluEvent</pre>
         }, 22);
         /* FIN MÓDULO 3 */
 
-
         /* ------------------------------------------------------------------
            MÓDULO 4: ENCENDIDO/APAGADO DE NODOS Y LUZ LED AL PASAR CURSOR
            ------------------------------------------------------------------ */
@@ -385,14 +395,23 @@ return AcluEvent</pre>
             }
         }
 
-        // Soporte táctil para pantallas de celulares
+        // Soporte táctil y teclado para las tarjetas de nodo
         function toggleNodeTouch(card) {
             const isCurrentlyOn = card.classList.contains('active');
             document.querySelectorAll('.node-card').forEach(n => setNodeState(n, false));
             setNodeState(card, !isCurrentlyOn);
         }
-        /* FIN MÓDULO 4 */
 
+        document.querySelectorAll('.node-card').forEach(card => {
+            card.setAttribute('tabindex', '0');
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleNodeTouch(card);
+                }
+            });
+        });
+        /* FIN MÓDULO 4 */
 
         /* ------------------------------------------------------------------
            MÓDULO 5: TERMINAL DE CÓDIGO LUA Y BOTÓN DE COPIAR
@@ -401,76 +420,157 @@ return AcluEvent</pre>
             document.getElementById('lua-box').classList.toggle('open');
         }
 
+        function fallbackCopyText(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (err) { /* contexto sin portapapeles */ }
+            document.body.removeChild(ta);
+            done();
+        }
+
         function copyLuaCode(btn) {
             const code = document.getElementById('lua-code').innerText;
-            navigator.clipboard.writeText(code);
-            btn.innerText = '¡Copiado!';
-            setTimeout(() => { btn.innerText = 'Copiar código'; }, 2000);
+            const done = () => {
+                btn.innerText = '¡Copiado!';
+                setTimeout(() => { btn.innerText = 'Copiar código'; }, 2000);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(code).then(done).catch(() => fallbackCopyText(code, done));
+            } else {
+                fallbackCopyText(code, done);
+            }
         }
         /* FIN MÓDULO 5 */
 
-
         /* ------------------------------------------------------------------
-           MÓDULO 6: DESPEGUE SINCRONIZADO DEL COHETE Y VUELO ESCOLTA CON CURSOR
+           MÓDULO 6: COHETE ACLUSCRIPT
+           Estados: docked (reposo) -> launching (despegue sincronizado)
+                    -> escort (flota siguiendo el cursor) -> landing (aterriza)
+           - Hover en reposo: saluda. Clic en Despegar: se despide y asciende
+             junto con el scroll hasta el inicio.
+           - En escolta sigue al cursor. Al volver al final de la página,
+             aterriza en su plataforma y el ciclo puede repetirse.
            ------------------------------------------------------------------ */
-        let escortMode = false;
+        const rocketBot    = document.getElementById('rocket-bot');
+        const rocketMsg    = document.getElementById('rocket-msg');
+        const launchBtn    = document.getElementById('launch-btn');
         const cursorRocket = document.getElementById('cursor-rocket');
-        let rocketPos = { x: window.innerWidth - 60, y: window.innerHeight - 80 };
+
+        const GREETING = 'Hola, un gusto saludarte. Soy ACLUSCRIPT.';
+        const FAREWELL = 'Good bye… hasta la próxima. ¡Despegando!';
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let rocketState = 'docked';      // docked | launching | escort | landing
+        let escortActive = false;
+        let escortRaf = null;
+        let rocketPos = { x: window.innerWidth - 90, y: window.innerHeight - 130 };
+
+        // Saludo al pasar el cursor (solo en reposo); se oculta al salir
+        rocketBot.addEventListener('mouseenter', () => {
+            if (rocketState !== 'docked') return;
+            rocketMsg.innerText = GREETING;
+            rocketBot.classList.add('speaking');
+        });
+        rocketBot.addEventListener('mouseleave', () => {
+            if (rocketState !== 'docked') return;
+            rocketBot.classList.remove('speaking');
+        });
 
         function launchRocket() {
-            const bot = document.getElementById('rocket-bot');
-            const msg = document.getElementById('rocket-msg');
-            if (bot.classList.contains('launching')) return;
+            if (rocketState === 'launching' || rocketState === 'escort') return;
+            rocketState = 'launching';
 
-            // Paso A: Cambia el diálogo a despedida e inicia animación de ascenso
-            msg.innerText = 'Good Bye, hasta la próxima 🚀';
-            bot.classList.add('launching');
+            // Despedida, burbuja visible y propulsor encendido
+            rocketMsg.innerText = FAREWELL;
+            rocketBot.classList.remove('docked');
+            rocketBot.classList.add('speaking', 'launching');
 
-            // Paso B: Sincroniza el scroll hacia arriba con la duración exacta del vuelo (1100ms)
-            const startY = window.scrollY;
-            const duration = 1100;
-            const startTime = performance.now();
+            // Ascenso sincronizado: el scroll sube al inicio al mismo ritmo que el cohete
+            const startY = window.scrollY || document.documentElement.scrollTop || 0;
+            const duration = reduceMotion ? 0 : 1100;
 
-            function syncScroll(currentTime) {
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                const ease = 1 - Math.pow(1 - progress, 3);
-                window.scrollTo(0, startY * (1 - ease));
-                if (progress < 1) requestAnimationFrame(syncScroll);
+            if (duration === 0) {
+                window.scrollTo(0, 0);
+            } else {
+                const startTime = performance.now();
+                function syncScroll(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const ease = 1 - Math.pow(1 - progress, 3);
+                    window.scrollTo(0, Math.round(startY * (1 - ease)));
+                    if (progress < 1) requestAnimationFrame(syncScroll);
+                }
+                requestAnimationFrame(syncScroll);
             }
-            requestAnimationFrame(syncScroll);
 
-            // Paso C: Activa el cohete escolta siguiendo el cursor al terminar el ascenso
+            // Al terminar el ascenso: nave principal oculta; escolta activa con el cursor
             setTimeout(() => {
-                escortMode = true;
+                rocketBot.classList.add('gone');
+                rocketBot.classList.remove('speaking', 'launching');
+                escortActive = true;
+                rocketState = 'escort';
+                rocketPos = {
+                    x: (mouse.x != null ? mouse.x : window.innerWidth - 90) - 22,
+                    y: (mouse.y != null ? mouse.y : window.innerHeight - 130) - 29
+                };
                 cursorRocket.classList.add('active');
-            }, 950);
-
-            // Paso D: Tras 7 segundos de vuelo libre, aterriza y vuelve a saludar
-            setTimeout(() => {
-                escortMode = false;
-                cursorRocket.classList.remove('active');
-                bot.classList.remove('launching');
-                msg.innerText = 'Helloo, un gusto saludarte soy ACLUSCRIPT 👋';
-            }, 8000);
+                startEscortLoop();
+            }, duration || 60);
         }
 
-        // Bucle de movimiento e inclinación del cohete escolta hacia el puntero
-        function animateCursorRocket() {
-            if (escortMode && mouse.x !== null && mouse.y !== null) {
-                const targetX = mouse.x + 22;
-                const targetY = mouse.y + 22;
-                const dx = targetX - rocketPos.x;
-                const dy = targetY - rocketPos.y;
+        launchBtn.addEventListener('click', launchRocket);
 
-                rocketPos.x += dx * 0.12;
-                rocketPos.y += dy * 0.12;
-                const angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
-        cursorRocket.style.transform = `translate(${rocketPos.x - 22}px, ${rocketPos.y - 29}px) rotate(${angle}deg);
-}
-requestAnimationFrame(animateCursorRocket);
-}
-animateCursorRocket();
-/* FIN MÓDULO 6 */
-        
+        // Bucle de la nave escolta: seguimiento suave + inclinación bancada + flotación
+        function startEscortLoop() {
+            if (escortRaf) cancelAnimationFrame(escortRaf);
+            const tick = (now) => {
+                if (!escortActive) { escortRaf = null; return; }
+                if (mouse.x !== null && mouse.y !== null) {
+                    const bob = Math.sin(now / 380) * 5;
+                    const targetX = mouse.x + 22;
+                    const targetY = mouse.y + 22 + bob;
+                    const dx = targetX - rocketPos.x;
+                    const dy = targetY - rocketPos.y;
+                    rocketPos.x += dx * 0.14;
+                    rocketPos.y += dy * 0.14;
+                    const bank = Math.max(-16, Math.min(16, dx * 0.25));
+                    cursorRocket.style.transform =
+                        `translate(${rocketPos.x - 22}px, ${rocketPos.y - 29}px) rotate(${bank}deg)`;
+                }
+                escortRaf = requestAnimationFrame(tick);
+            };
+            escortRaf = requestAnimationFrame(tick);
+        }
+
+        // Aterrizaje: al volver al final de la página, la nave regresa a su plataforma
+        function landRocket() {
+            if (rocketState !== 'escort') return;
+            rocketState = 'landing';
+            escortActive = false;
+            if (escortRaf) cancelAnimationFrame(escortRaf);
+            cursorRocket.classList.remove('active');
+
+            rocketBot.classList.remove('gone', 'launching');
+            rocketBot.classList.add('landing');
+            rocketMsg.innerText = GREETING;
+
+            setTimeout(() => {
+                rocketBot.classList.remove('landing');
+                rocketBot.classList.add('docked');
+                rocketState = 'docked';
+            }, reduceMotion ? 50 : 650);
+        }
+
+        window.addEventListener('scroll', () => {
+            if (rocketState !== 'escort') return;
+            const nearBottom = window.innerHeight + window.scrollY >=
+                document.documentElement.scrollHeight - 90;
+            if (nearBottom) landRocket();
+        }, { passive: true });
+        /* FIN MÓDULO 6 */
+    </script>
+</body>
 </html>
