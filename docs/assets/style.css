@@ -665,7 +665,7 @@ body {
     padding: 0;
     margin: 0 auto;
     cursor: pointer;
-    display: none;
+    display: inline-flex;
     flex-direction: column;
     align-items: center;
     gap: 6px;
@@ -673,8 +673,9 @@ body {
     -webkit-tap-highlight-color: transparent;
 }
 
-.rocket-bot-wrapper.docked .rocket-launch-btn {
-    display: inline-flex;
+/* Solo se oculta cuando la nave está replegada en modo escolta */
+.rocket-bot-wrapper.gone .rocket-launch-btn {
+    display: none;
 }
 
 .rocket-launch-btn:focus-visible {
@@ -700,6 +701,12 @@ body {
     background: rgba(212, 175, 55, 0.28);
     border-color: var(--gold-bright);
     color: #ffffff;
+}
+
+/* Etiqueta oculta durante cuenta regresiva y despegue (solo se ve la nave) */
+.rocket-bot-wrapper.countdown .launch-btn-label,
+.rocket-bot-wrapper.launching .launch-btn-label {
+    visibility: hidden;
 }
 
 /* 4. Tamaño del cohete y animación de flotación en reposo */
