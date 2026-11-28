@@ -367,6 +367,21 @@ this.vy = (Math.random() - 0.5) * 0.65;
             btn.innerText = '¡Copiado!';
             setTimeout(() => { btn.innerText = 'Copiar código'; }, 2000);
         }
+
+        // 6. Ignición y despegue del Robot-Cohete
+        function launchRocket() {
+            const bot = document.getElementById('rocket-bot');
+            if (bot.classList.contains('launching')) return;
+
+            bot.classList.add('launching');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Regresa a la plataforma de lanzamiento después de completar el vuelo
+            setTimeout(() => {
+                bot.classList.remove('launching');
+            }, 1800);
+        }
+        
     </script>
 </body>
 </html>
