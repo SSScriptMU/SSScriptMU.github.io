@@ -12,11 +12,15 @@
     <div class="ambient-glow"></div>
 
     <div class="main-wrapper">
-        <!-- Avatar Orbital 3D -->
+        
+        <!-- ==============================================================
+             INICIO: AVATAR ORBITAL 3D (Carga limpia desde CSS sin texto alt)
+             ============================================================== -->
         <div class="avatar-container" id="avatar-tilt">
             <div class="orbital-ring"></div>
-            <img src="https://githubusercontent.com" alt="ACLUSCRIPT Avatar" class="linktree">
+            <div class="linktree"></div>
         </div>
+        <!-- FIN: AVATAR ORBITAL 3D -->
 
         <h1 class="brand-title">⚡ SSScriptMU ⚡</h1>
 
@@ -190,41 +194,61 @@ return AcluEvent</pre>
             <a href="https://github.com/SSScriptMU" target="_blank">Creado por <strong>ACLUSCRIPT</strong></a>
         </footer>
 
-    <!-- Robot Piloto en Cohete ACLUSCRIPT -->
-    <div class="rocket-bot-wrapper" id="rocket-bot" onclick="launchRocket()" title="Despegar hacia arriba">
-        <span class="rocket-tooltip">🚀 DESPEGAR</span>
+        <!-- ==================================================================
+         INICIO: ROBOT PILOTO EN PLATAFORMA (Saludo, Despedida y Despegue)
+         ================================================================== -->
+    <div class="rocket-bot-wrapper" id="rocket-bot" onclick="launchRocket()" title="Clic para despegar">
+        <!-- Globo de diálogo dinámico (cambia entre saludo y despedida) -->
+        <div class="rocket-speech" id="rocket-msg">Helloo, un gusto saludarte soy ACLUSCRIPT 👋</div>
+
+        <!-- Gráfico vectorial del cohete y el robot -->
         <svg class="rocket-svg" viewBox="0 0 64 88" fill="none" xmlns="http://w3.org">
-            <!-- Fuego Propulsor -->
             <g class="flame-core">
                 <path d="M25 66 C25 66 21 78 32 86 C43 78 39 66 39 66 Z" fill="#ff6d00"/>
                 <path d="M28 66 C28 66 26 74 32 80 C38 74 36 66 36 66 Z" fill="#ffe082"/>
             </g>
-            <!-- Aletas Laterales Doradas -->
             <path d="M18 48 L8 62 L20 60 Z" fill="#d4af37"/>
             <path d="M46 48 L56 62 L44 60 Z" fill="#d4af37"/>
-            <!-- Base del Motor -->
             <rect x="24" y="61" width="16" height="5" rx="2" fill="#3a3d46"/>
-            <!-- Cuerpo del Cohete -->
             <path d="M32 6 C20 20 18 42 20 61 L44 61 C46 42 44 20 32 6 Z" fill="#161821" stroke="#ffe082" stroke-width="2"/>
-            <!-- Punta Dorada -->
             <path d="M32 6 C26 13 23 19 22 23 L42 23 C41 19 38 13 32 6 Z" fill="#d4af37"/>
-            <!-- Cabina Circular de Cristal -->
             <circle cx="32" cy="39" r="10" fill="#090a0f" stroke="#ffe082" stroke-width="2"/>
-            <!-- Cabeza del Mini-Bot Piloto -->
             <rect x="26" y="34" width="12" height="9" rx="2.5" fill="#d4af37"/>
-            <!-- Antena del Robot -->
             <line x1="32" y1="34" x2="32" y2="30" stroke="#ffe082" stroke-width="1.5"/>
             <circle cx="32" cy="29.5" r="1.5" fill="#00e676"/>
-            <!-- Ojos Neón del Robot -->
             <circle cx="29.5" cy="38.5" r="1.5" fill="#00e676"/>
             <circle cx="34.5" cy="38.5" r="1.5" fill="#00e676"/>
         </svg>
     </div>
+    <!-- FIN: ROBOT PILOTO EN PLATAFORMA -->
+
+    <!-- ==================================================================
+         INICIO: NAVE ESCOLTA (Vuela siguiendo el cursor tras el despegue)
+         ================================================================== -->
+    <svg class="cursor-rocket" id="cursor-rocket" viewBox="0 0 64 88" fill="none" xmlns="http://w3.org">
+        <g class="flame-core">
+            <path d="M25 66 C25 66 21 78 32 86 C43 78 39 66 39 66 Z" fill="#ff6d00"/>
+            <path d="M28 66 C28 66 26 74 32 80 C38 74 36 66 36 66 Z" fill="#ffe082"/>
+        </g>
+        <path d="M18 48 L8 62 L20 60 Z" fill="#d4af37"/>
+        <path d="M46 48 L56 62 L44 60 Z" fill="#d4af37"/>
+        <path d="M32 6 C20 20 18 42 20 61 L44 61 C46 42 44 20 32 6 Z" fill="#161821" stroke="#ffe082" stroke-width="2"/>
+        <circle cx="32" cy="39" r="9" fill="#090a0f" stroke="#ffe082" stroke-width="2"/>
+        <rect x="27" y="35" width="10" height="7" rx="2" fill="#d4af37"/>
+        <circle cx="30" cy="38.5" r="1.3" fill="#00e676"/>
+        <circle cx="34" cy="38.5" r="1.3" fill="#00e676"/>
+    </svg>
+    <!-- FIN: NAVE ESCOLTA -->
 
     </div>
 
+        <!-- ==================================================================
+         INICIO: MOTORES INTERACTIVOS JAVASCRIPT (ACLUSCRIPT CORE)
+         ================================================================== -->
     <script>
-        // 1. Red neuronal interactiva de partículas doradas
+        /* ------------------------------------------------------------------
+           MÓDULO 1: RED NEURONAL DE PARTÍCULAS DORADAS (FONDO INTERACTIVO)
+           ------------------------------------------------------------------ */
         const canvas = document.getElementById('neural-canvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
@@ -244,13 +268,12 @@ return AcluEvent</pre>
 
         class Particle {
             constructor() {
-this.x = Math.random() * canvas.width;
-this.y = Math.random() * canvas.height;
-this.size = Math.random() * 2 + 0.8;
-this.vx = (Math.random() - 0.5) * 0.65;
-this.vy = (Math.random() - 0.5) * 0.65;
-}
-
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.8;
+                this.vx = (Math.random() - 0.5) * 0.65;
+                this.vy = (Math.random() - 0.5) * 0.65;
+            }
             update() {
                 this.x += this.vx;
                 this.y += this.vy;
@@ -277,6 +300,7 @@ this.vy = (Math.random() - 0.5) * 0.65;
                 particles[i].update();
                 particles[i].draw();
 
+                // Conexión entre partículas y el cursor
                 if (mouse.x !== null) {
                     const dx = particles[i].x - mouse.x;
                     const dy = particles[i].y - mouse.y;
@@ -291,6 +315,7 @@ this.vy = (Math.random() - 0.5) * 0.65;
                     }
                 }
 
+                // Conexión entre partículas cercanas
                 for (let j = i + 1; j < particles.length; j++) {
                     const dx = particles[i].x - particles[j].x;
                     const dy = particles[i].y - particles[j].y;
@@ -309,8 +334,11 @@ this.vy = (Math.random() - 0.5) * 0.65;
         }
         initParticles();
         animateParticles();
+        /* FIN MÓDULO 1 */
 
-        // 2. Efecto 3D Tilt en el avatar
+        /* ------------------------------------------------------------------
+           MÓDULO 2: INCLINACIÓN FÍSICA 3D (TILT) EN EL AVATAR
+           ------------------------------------------------------------------ */
         const avatarBox = document.getElementById('avatar-tilt');
         const avatarImg = avatarBox.querySelector('.linktree');
         avatarBox.addEventListener('mousemove', (e) => {
@@ -322,8 +350,12 @@ this.vy = (Math.random() - 0.5) * 0.65;
         avatarBox.addEventListener('mouseleave', () => {
             avatarImg.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
         });
+        /* FIN MÓDULO 2 */
 
-        // 3. Efecto Scramble en subtítulo
+
+        /* ------------------------------------------------------------------
+           MÓDULO 3: DECODIFICACIÓN DE TEXTO (SCRAMBLE) EN SUBTÍTULO
+           ------------------------------------------------------------------ */
         const subtitle = document.getElementById('scramble-text');
         const targetText = subtitle.innerText;
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
@@ -336,8 +368,12 @@ this.vy = (Math.random() - 0.5) * 0.65;
             if (iteration >= targetText.length) clearInterval(scrambleInterval);
             iteration += 1 / 2;
         }, 22);
+        /* FIN MÓDULO 3 */
 
-        // 4. Control de encendido/apagado de Nodos y luz LED al pasar el cursor
+
+        /* ------------------------------------------------------------------
+           MÓDULO 4: ENCENDIDO/APAGADO DE NODOS Y LUZ LED AL PASAR CURSOR
+           ------------------------------------------------------------------ */
         function setNodeState(card, isOn) {
             const label = card.querySelector('.status-txt');
             if (isOn) {
@@ -349,14 +385,18 @@ this.vy = (Math.random() - 0.5) * 0.65;
             }
         }
 
-        // Soporte táctil para dispositivos móviles
+        // Soporte táctil para pantallas de celulares
         function toggleNodeTouch(card) {
             const isCurrentlyOn = card.classList.contains('active');
             document.querySelectorAll('.node-card').forEach(n => setNodeState(n, false));
             setNodeState(card, !isCurrentlyOn);
         }
+        /* FIN MÓDULO 4 */
 
-        // 5. Terminal Lua + Copiar código
+
+        /* ------------------------------------------------------------------
+           MÓDULO 5: TERMINAL DE CÓDIGO LUA Y BOTÓN DE COPIAR
+           ------------------------------------------------------------------ */
         function toggleTerminal() {
             document.getElementById('lua-box').classList.toggle('open');
         }
@@ -367,21 +407,70 @@ this.vy = (Math.random() - 0.5) * 0.65;
             btn.innerText = '¡Copiado!';
             setTimeout(() => { btn.innerText = 'Copiar código'; }, 2000);
         }
+        /* FIN MÓDULO 5 */
 
-        // 6. Ignición y despegue del Robot-Cohete
+
+        /* ------------------------------------------------------------------
+           MÓDULO 6: DESPEGUE SINCRONIZADO DEL COHETE Y VUELO ESCOLTA CON CURSOR
+           ------------------------------------------------------------------ */
+        let escortMode = false;
+        const cursorRocket = document.getElementById('cursor-rocket');
+        let rocketPos = { x: window.innerWidth - 60, y: window.innerHeight - 80 };
+
         function launchRocket() {
             const bot = document.getElementById('rocket-bot');
+            const msg = document.getElementById('rocket-msg');
             if (bot.classList.contains('launching')) return;
 
+            // Paso A: Cambia el diálogo a despedida e inicia animación de ascenso
+            msg.innerText = 'Good Bye, hasta la próxima 🚀';
             bot.classList.add('launching');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            // Regresa a la plataforma de lanzamiento después de completar el vuelo
+            // Paso B: Sincroniza el scroll hacia arriba con la duración exacta del vuelo (1100ms)
+            const startY = window.scrollY;
+            const duration = 1100;
+            const startTime = performance.now();
+
+            function syncScroll(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const ease = 1 - Math.pow(1 - progress, 3);
+                window.scrollTo(0, startY * (1 - ease));
+                if (progress < 1) requestAnimationFrame(syncScroll);
+            }
+            requestAnimationFrame(syncScroll);
+
+            // Paso C: Activa el cohete escolta siguiendo el cursor al terminar el ascenso
             setTimeout(() => {
+                escortMode = true;
+                cursorRocket.classList.add('active');
+            }, 950);
+
+            // Paso D: Tras 7 segundos de vuelo libre, aterriza y vuelve a saludar
+            setTimeout(() => {
+                escortMode = false;
+                cursorRocket.classList.remove('active');
                 bot.classList.remove('launching');
-            }, 1800);
+                msg.innerText = 'Helloo, un gusto saludarte soy ACLUSCRIPT 👋';
+            }, 8000);
         }
+
+        // Bucle de movimiento e inclinación del cohete escolta hacia el puntero
+        function animateCursorRocket() {
+            if (escortMode && mouse.x !== null && mouse.y !== null) {
+                const targetX = mouse.x + 22;
+                const targetY = mouse.y + 22;
+                const dx = targetX - rocketPos.x;
+                const dy = targetY - rocketPos.y;
+
+                rocketPos.x += dx * 0.12;
+                rocketPos.y += dy * 0.12;
+                const angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+        cursorRocket.style.transform = `translate(${rocketPos.x - 22}px, ${rocketPos.y - 29}px) rotate(${angle}deg);
+}
+requestAnimationFrame(animateCursorRocket);
+}
+animateCursorRocket();
+/* FIN MÓDULO 6 */
         
-    </script>
-</body>
 </html>
